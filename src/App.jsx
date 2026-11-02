@@ -12,7 +12,7 @@ function App() {
       <Navbar />
       <Hero />
       <Projects /> 
-       <Education />
+      <Education />
       <About />
       <Contact />
       <ScrollToTop />

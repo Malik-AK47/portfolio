@@ -1,7 +1,7 @@
 // src/components/Navbar.jsx
 import { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
-import { motion } from "framer-motion";
+import resume from "../assets/Resume/Malik_Nadeem_Resume.pdf";
 
 const navLinks = ["Home", "Projects", "Education", "About", "Contact"];
 
@@ -33,10 +33,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
+    <nav
       className={`fixed w-full z-50 transition-all duration-300 ${
         scrolled ? "bg-bgPrimary/80 backdrop-blur-md shadow-md" : "bg-transparent"
       }`}
@@ -75,6 +72,15 @@ export default function Navbar() {
           })}
         </ul>
 
+        <a
+          href={resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden md:inline-flex px-4 py-2 border border-accent text-accent font-semibold rounded-lg hover:bg-accent hover:text-black transition-colors duration-300"
+        >
+          Resume
+        </a>
+
         {/* Mobile Menu Button */}
         <div className="md:hidden">
           <button
@@ -89,12 +95,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <motion.ul
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="md:hidden bg-bgPrimary/95 backdrop-blur-md flex flex-col gap-4 p-6 text-center"
-        >
+        <ul className="md:hidden bg-bgPrimary/95 backdrop-blur-md flex flex-col gap-4 p-6 text-center">
           {navLinks.map((link) => {
             const id = link.toLowerCase();
             const isActive = active === id;
@@ -112,8 +113,19 @@ export default function Navbar() {
               </li>
             );
           })}
-        </motion.ul>
+          <li>
+            <a
+              href={resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-block py-2 px-6 border border-accent text-accent font-semibold rounded-lg hover:bg-accent hover:text-black transition-colors duration-300"
+            >
+              Resume
+            </a>
+          </li>
+        </ul>
       )}
-    </motion.nav>
+    </nav>
   );
 }

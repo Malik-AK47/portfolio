@@ -1,37 +1,55 @@
-import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
-import portfolioImg from "../assets/projects-img/portfolio.png";
-import newsBlog from "../assets/projects-img/News-blog.png";
-import ecommerce from "../assets/projects-img/E-Commerce.png";
 
 function Projects() {
   const projects = [
     {
       title: "Portfolio Website",
       description:
-        "A personal portfolio built with React, Vite, and Tailwind CSS showcasing my projects and skills.",
-      tech: ["React", "Vite", "Tailwind"],
-      // link: "https://malik-nadeem.netlify.app/",
+        "A responsive personal portfolio built with React, Vite, and Tailwind CSS to showcase my background, technical skills, education, and projects. It includes resume access, section-based navigation, animated role text, and a contact form for collaboration.",
+      tech: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "React Icons",
+        "Typewriter Effect",
+        "Formspree",
+      ],
+      link: "https://malik-nadeem.netlify.app/",
       github: "https://github.com/Malik-AK47/portfolio",
-      image: portfolioImg,
     },
     {
-      title: "Marathi News Article",
+      title: "Learning Management System (LMS) - Backend",
       description:
-        "A full-stack blog app with user authentication, post CRUD, and admin dashboard using Ejs.",
-      tech: ["MongoDB", "Express", "Ejs", "Node"],
-      // link: "https://yourblogapp.com",
-      github: "https://github.com/Malik-AK47/News-Blog",
-      image: newsBlog,
+        "A role-based LMS backend with secure REST APIs, course and quiz workflows, certificate generation, and public certificate verification.",
+      tech: [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "PostgreSQL",
+        "JUnit",
+        "Mockito",
+        "OpenPDF",
+      ],
+      github: "https://github.com/Malik-AK47/LMS",
     },
     {
-      title: "Marketmate (E-Commerce)",
+      title: "Concurrency-Safe Reservation Engine - Backend (In Progress)",
       description:
-        "It provides user auth, product listing, cart, checkout (mock), orders, profile, wishlist, and a simple admin area to manage products and orders.",
-      tech: ["React", "ExpressJS", "Mongoose", "JWT"],
-      // link: "https://youraiassistant.com",
-      github: "https://github.com/Malik-AK47/E-Commerce",
-      image: ecommerce,
+        "A reservation backend with JWT authentication, role-based access, Flyway-managed PostgreSQL, and event APIs. Reservation locking, idempotency, and concurrency tests are in progress.",
+      tech: [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "JWT",
+        "Spring Data JPA",
+        "PostgreSQL",
+        "Flyway",
+        "JUnit",
+        "Mockito",
+        "Docker"
+      ],
+      github: "https://github.com/Malik-AK47/reservation_engine",
     },
   ];
 
@@ -40,32 +58,16 @@ function Projects() {
       id="projects"
       className="py-20 bg-bgSecondary text-textPrimary px-6 md:px-12"
     >
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-4xl font-bold text-center mb-12"
-      >
+      <h2 className="text-4xl font-bold text-center mb-12">
         My <span className="text-accent">Projects</span>
-      </motion.h2>
+      </h2>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
         {projects.map((project, i) => (
-          <motion.div
+          <div
             key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -8, scale: 1.03 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: i * 0.2 }}
             className="bg-bgPrimary rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col"
           >
-            <img
-              src={project.image}
-              alt={project.title}
-              className="h-48 w-full object-cover"
-            />
             <div className="p-6 flex flex-col flex-1">
               <h3 className="text-2xl font-semibold mb-2 text-accent">
                 {project.title}
@@ -81,20 +83,29 @@ function Projects() {
                   </span>
                 ))}
               </div>
- <div className="flex gap-4 mt-auto">
-
-  {/* Code Button - Dark Gray */}
-  <a
-    href={project.github}
-    target="_blank"
-    className="flex-1 flex items-center justify-center gap-2 bg-gray-800 text-white font-semibold rounded-full px-6 py-2 shadow-md hover:bg-gray-700 hover:shadow-xl hover:-translate-y-1 transform transition-all duration-300"
-  >
-    <FiGithub size={20} /> Code
-  </a>
-</div>
+              <div className="flex gap-4 mt-auto">
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold rounded-full px-6 py-2 shadow-md hover:bg-blue-500 hover:shadow-xl hover:-translate-y-1 transform transition-all duration-300"
+                  >
+                    <FiExternalLink size={20} /> Live
+                  </a>
+                )}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 flex items-center justify-center gap-2 bg-gray-800 text-white font-semibold rounded-full px-6 py-2 shadow-md hover:bg-gray-700 hover:shadow-xl hover:-translate-y-1 transform transition-all duration-300"
+                >
+                  <FiGithub size={20} /> Code
+                </a>
+              </div>
 
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

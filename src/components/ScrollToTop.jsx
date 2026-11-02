@@ -20,7 +20,7 @@ function ScrollToTop() {
     visible && (
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 p-3 bg-accent hover:bg-accent2 text-white rounded-full shadow-lg transition-all duration-300"
+        className="fixed bottom-8 right-8 p-3 bg-accent hover:bg-bgPrimary hover:text-accent hover:border border-accent rounded-full shadow-lg transition-all duration-300"
       >
         <ArrowUp />
       </button>
