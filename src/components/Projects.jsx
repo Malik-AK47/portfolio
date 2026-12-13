@@ -5,14 +5,18 @@ function Projects() {
     {
       title: "Portfolio Website",
       description:
-        "A responsive personal portfolio built with React, Vite, and Tailwind CSS to showcase my background, technical skills, education, and projects. It includes resume access, section-based navigation, animated role text, and a contact form for collaboration.",
+        "A responsive personal portfolio built with React and Vite to present my Java backend profile, technical skills, education, resume, and project work. It uses component-based navigation, animated typewriter roles, accessible responsive layouts, and a Formspree contact workflow for collaboration.",
       tech: [
         "React",
         "Vite",
+        "JavaScript",
         "Tailwind CSS",
+        "Framer Motion",
         "React Icons",
+        "React Tilt",
         "Typewriter Effect",
         "Formspree",
+        "Netlify"
       ],
       link: "https://malik-nadeem.netlify.app/",
       github: "https://github.com/Malik-AK47/portfolio",
@@ -20,33 +24,40 @@ function Projects() {
     {
       title: "Learning Management System (LMS) - Backend",
       description:
-        "A role-based LMS backend with secure REST APIs, course and quiz workflows, certificate generation, and public certificate verification.",
+        "A layered Spring Boot LMS with JWT authentication and role-based access for students, instructors, and admins. It supports course publishing, enrollment, lesson progress, server-side quizzes, certificate generation, public certificate verification, transactional business rules, and repository-level N+1 query optimization.",
       tech: [
         "Java 21",
         "Spring Boot",
         "Spring Security",
+        "JWT",
         "Spring Data JPA",
+        "Hibernate",
         "PostgreSQL",
         "JUnit",
         "Mockito",
+        "MockMvc",
+        "JavaMail",
         "OpenPDF",
+        "Maven"
       ],
       github: "https://github.com/Malik-AK47/LMS",
     },
     {
-      title: "Concurrency-Safe Reservation Engine - Backend (In Progress)",
+      title: "Concurrency-Safe Reservation Engine - Backend",
       description:
-        "A reservation backend with JWT authentication, role-based access, Flyway-managed PostgreSQL, and event APIs. Reservation locking, idempotency, and concurrency tests are in progress.",
+        "A Spring Boot reservation API that prevents double booking through PostgreSQL pessimistic locking and a database constraint. It includes JWT security, idempotent hold creation, reservation lifecycle management, scheduled expiry, and concurrent integration tests with Testcontainers.",
       tech: [
-        "Java",
+        "Java 21",
         "Spring Boot",
         "Spring Security",
         "JWT",
         "Spring Data JPA",
         "PostgreSQL",
         "Flyway",
-        "JUnit",
+        "JUnit 5",
         "Mockito",
+        "Testcontainers",
+        "Springdoc OpenAPI",
         "Docker"
       ],
       github: "https://github.com/Malik-AK47/reservation_engine",
